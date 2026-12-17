@@ -133,7 +133,7 @@ struct CrackShape: Shape {
 }
 
 extension TimeCapsule {
-    func lockSummary(store: CapsuleStore, now: Date = Date()) -> String {
+    @MainActor func lockSummary(store: CapsuleStore, now: Date = Date()) -> String {
         switch lock.kind {
         case .date, .birthday:
             guard let d = lock.unlockDate else { return "Sealed" }
@@ -149,7 +149,7 @@ extension TimeCapsule {
         }
     }
 
-    func progress(store: CapsuleStore, now: Date = Date()) -> Double? {
+    @MainActor func progress(store: CapsuleStore, now: Date = Date()) -> Double? {
         switch lock.kind {
         case .date, .birthday:
             guard let d = lock.unlockDate else { return nil }
