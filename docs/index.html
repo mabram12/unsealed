@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-app="unsealed">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unsealed</title>
+<meta name="description" content="Write letters to future you, seal them with wax, and open them on a date, a birthday, at a place, or after a run of rough days.">
+<meta name="theme-color" content="#120f2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Unsealed">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="kit.css">
+<style>
+  :root, :root:root { --acc:#faaf6b; --bg:#120f2e; --card:rgba(255,255,255,.07); --text:#f6ead2; --sub:#b7aecb; --line:rgba(255,255,255,.1) }
+  html, body { background:linear-gradient(#120f2e, #21173d) fixed }
+  body { padding-bottom:calc(env(safe-area-inset-bottom) + 20px) }
+  .sheet { background:#1d1638 !important; color:var(--text) } .field input, .field select, .field textarea, textarea { color:var(--text) }
+  h1, h2 { font-family:"Iowan Old Style","Palatino",Georgia,serif }
+  .seal { width:var(--s,54px); height:var(--s,54px); border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.85); font-family:Georgia,serif; font-weight:700; font-size:calc(var(--s,54px) * .42);
+    background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.35), transparent 40%), var(--c); box-shadow:inset 0 -4px 8px rgba(0,0,0,.35), 0 3px 10px rgba(0,0,0,.4);
+    clip-path:polygon(50% 0,61% 6%,74% 3%,80% 15%,93% 20%,92% 34%,100% 45%,95% 58%,98% 72%,86% 79%,80% 92%,66% 93%,55% 100%,43% 95%,30% 99%,22% 88%,9% 83%,8% 69%,0 57%,6% 45%,2% 31%,14% 24%,18% 11%,32% 8%,40% 1%) }
+  .cap { display:flex; gap:14px; align-items:center; padding:14px 16px; background:var(--card); border-radius:16px; margin:10px 0; cursor:pointer }
+  .cap.ready { box-shadow:0 0 0 1px var(--acc), 0 0 22px rgba(250,175,107,.35) }
+  .cap .grow { flex:1; min-width:0 } .cap b { display:block; font-size:17px } .cap .small { color:var(--sub) }
+  .fab { position:fixed; right:20px; bottom:calc(env(safe-area-inset-bottom) + 20px); width:60px; height:60px; border-radius:50%; background:var(--acc); color:#2a1a10; font-size:30px; border:none; box-shadow:0 6px 18px rgba(0,0,0,.45) }
+  .moods { display:flex; gap:10px } .moods button { flex:1; background:rgba(255,255,255,.08); color:var(--text); font-size:15px; padding:10px 0; border-radius:12px }
+  .moods button.on { background:var(--acc); color:#2a1a10 } .moods span { display:block; font-size:26px }
+  .week { display:flex; gap:6px; justify-content:space-between; margin-top:10px; font-size:18px; text-align:center } .week div { flex:1 } .week small { display:block; font-size:10px; color:var(--sub) }
+  .letter { background:#f5e8cc; color:#33261f; border-radius:6px; padding:26px 22px; font-family:"Iowan Old Style",Palatino,Georgia,serif; font-size:19px; line-height:1.55; white-space:pre-wrap; box-shadow:0 10px 30px rgba(0,0,0,.5); animation:unfold .9s ease both }
+  .letter img { width:100%; border-radius:6px; margin-top:14px }
+  @keyframes unfold { from { transform:perspective(600px) rotateX(70deg) translateY(40px); opacity:0 } to { transform:none; opacity:1 } }
+  .big-seal { display:flex; flex-direction:column; align-items:center; gap:14px; margin:30px 0; text-align:center }
+  .crack { animation:crack .7s ease forwards } @keyframes crack { 30% { transform:scale(1.15) rotate(-8deg) } 100% { transform:scale(.2) rotate(40deg); opacity:0 } }
+  .kinds { display:grid; grid-template-columns:1fr 1fr; gap:10px } .kinds div { background:var(--card); border-radius:14px; padding:12px; cursor:pointer; border:2px solid transparent } .kinds div.on { border-color:var(--acc) }
+  .kinds b { display:block } .kinds span { font-size:12px; color:var(--sub) }
+  .swatches { display:flex; gap:10px; padding:6px 0 } .swatches .seal { --s:40px; cursor:pointer; opacity:.5 } .swatches .seal.on { opacity:1 }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<button class="fab" id="fab" onclick="create()" aria-label="New capsule">✒︎</button>
+<input type="file" id="photo" accept="image/*" hidden>
+<script src="kit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
